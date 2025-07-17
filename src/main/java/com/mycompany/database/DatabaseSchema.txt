@@ -1,0 +1,158 @@
+package com.mycompany.database;
+
+/**
+ * Esta clase contiene la estructura de la base de datos y scripts SQL.
+ * Sirve como documentación y referencia para la estructura de la base de datos.
+ */
+public class DatabaseSchema {
+    
+    // Scripts de creación de tablas
+    public static final String CREATE_TABLE_USUARIOS = """
+        CREATE TABLE IF NOT EXISTS usuarios (
+            usuario_id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            identificador VARCHAR(50) NOT NULL,
+            nombre VARCHAR(100) NOT NULL,
+            apellidoPaterno VARCHAR(100) NOT NULL,
+            apellidoMaterno VARCHAR(100) NOT NULL,
+            domicilio VARCHAR(255) NULL,
+            sector VARCHAR(100) UNIQUE
+        ) ENGINE=InnoDB
+    """;
+    
+    public static final String CREATE_TABLE_PERIODOS = """
+        CREATE TABLE IF NOT EXISTS periodos (
+            periodo_id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            anio INT(4) NOT NULL,
+            mes TINYINT(2) NOT NULL,
+            fecha_inicio DATE NOT NULL,
+            fecha_fin DATE NOT NULL,
+            UNIQUE KEY uk_periodo (anio, mes)
+        ) ENGINE=InnoDB
+    """;
+    
+    public static final String CREATE_TABLE_MULTAS = """
+        CREATE TABLE IF NOT EXISTS multas (
+            multa_id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            usuario_id INT(11) NOT NULL,
+            fecha_generacion DATETIME NOT NULL,
+            monto_multa DECIMAL(10,2) NOT NULL,
+            observaciones TEXT NULL,
+            CONSTRAINT fk_multas_usuario FOREIGN KEY (usuario_id) 
+                REFERENCES usuarios(usuario_id) ON DELETE CASCADE
+        ) ENGINE=InnoDB
+    """;
+    
+    public static final String CREATE_TABLE_PAGOS = """
+        CREATE TABLE IF NOT EXISTS pagos (
+            pago_id INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            usuario_id INT(11) NOT NULL,
+            periodo_id INT(11) NOT NULL,
+            fecha_pago DATETIME NOT NULL,
+            monto DECIMAL(10,2) NOT NULL,
+            CONSTRAINT fk_pagos_usuario FOREIGN KEY (usuario_id) 
+                REFERENCES usuarios(usuario_id) ON DELETE CASCADE,
+            CONSTRAINT fk_pagos_periodo FOREIGN KEY (periodo_id) 
+                REFERENCES periodos(periodo_id) ON DELETE CASCADE
+        ) ENGINE=InnoDB
+    """;
+    
+    // Scripts de creación de índices
+    public static final String CREATE_INDEX_MULTAS = 
+        "CREATE INDEX IF NOT EXISTS idx_multas_usuario_fecha ON multas(usuario_id, fecha_generacion)";
+    
+    public static final String CREATE_INDEX_PAGOS = 
+        "CREATE INDEX IF NOT EXISTS idx_pagos_usuario_periodo ON pagos(usuario_id, periodo_id)";
+    
+    // Consultas comunes para Usuarios
+    public static final String SELECT_ALL_USUARIOS = 
+        "SELECT * FROM usuarios ORDER BY apellidoPaterno, apellidoMaterno, nombre";
+    
+    public static final String INSERT_USUARIO = """
+        INSERT INTO usuarios (identificador, nombre, apellidoPaterno, apellidoMaterno, domicilio, sector) 
+        VALUES (?, ?, ?, ?, ?, ?)
+    """;
+    
+    public static final String UPDATE_USUARIO = """
+        UPDATE usuarios SET 
+            identificador = ?, 
+            nombre = ?, 
+            apellidoPaterno = ?, 
+            apellidoMaterno = ?, 
+            domicilio = ?, 
+            sector = ? 
+        WHERE usuario_id = ?
+    """;
+    
+    // Consultas comunes para Periodos
+    public static final String SELECT_ALL_PERIODOS = 
+        "SELECT * FROM periodos ORDER BY anio DESC, mes DESC";
+    
+    public static final String INSERT_PERIODO = 
+        "INSERT INTO periodos (anio, mes, fecha_inicio, fecha_fin) VALUES (?, ?, ?, ?)";
+    
+    // Consultas comunes para Multas
+    public static final String SELECT_MULTAS_BY_USUARIO = """
+        SELECT m.*, u.nombre, u.apellidoPaterno, u.apellidoMaterno 
+        FROM multas m 
+        JOIN usuarios u ON m.usuario_id = u.usuario_id 
+        WHERE m.usuario_id = ? 
+        ORDER BY m.fecha_generacion DESC
+    """;
+    
+    public static final String INSERT_MULTA = 
+        "INSERT INTO multas (usuario_id, fecha_generacion, monto_multa, observaciones) VALUES (?, ?, ?, ?)";
+    
+    // Consultas comunes para Pagos
+    public static final String SELECT_PAGOS_BY_USUARIO = """
+        SELECT p.*, u.nombre, u.apellidoPaterno, u.apellidoMaterno, 
+               pe.anio, pe.mes 
+        FROM pagos p 
+        JOIN usuarios u ON p.usuario_id = u.usuario_id 
+        JOIN periodos pe ON p.periodo_id = pe.periodo_id 
+        WHERE p.usuario_id = ? 
+        ORDER BY p.fecha_pago DESC
+    """;
+    
+    public static final String INSERT_PAGO = 
+        "INSERT INTO pagos (usuario_id, periodo_id, fecha_pago, monto) VALUES (?, ?, ?, ?)";
+    
+    // Consultas de resumen y reportes
+    public static final String SELECT_PAGOS_POR_PERIODO = """
+        SELECT p.periodo_id, pe.anio, pe.mes, 
+               COUNT(*) as total_pagos, 
+               SUM(p.monto) as monto_total 
+        FROM pagos p 
+        JOIN periodos pe ON p.periodo_id = pe.periodo_id 
+        GROUP BY p.periodo_id, pe.anio, pe.mes 
+        ORDER BY pe.anio DESC, pe.mes DESC
+    """;
+    
+    public static final String SELECT_MULTAS_POR_USUARIO = """
+        SELECT u.usuario_id, 
+               u.nombre, 
+               u.apellidoPaterno, 
+               u.apellidoMaterno, 
+               COUNT(*) as total_multas, 
+               SUM(m.monto_multa) as monto_total 
+        FROM usuarios u 
+        LEFT JOIN multas m ON u.usuario_id = m.usuario_id 
+        GROUP BY u.usuario_id, u.nombre, u.apellidoPaterno, u.apellidoMaterno 
+        ORDER BY u.apellidoPaterno, u.apellidoMaterno, u.nombre
+    """;
+    
+    /**
+     * Método para inicializar la base de datos
+     * @throws SQLException si hay un error al crear las tablas
+     */
+    public static void initializeDatabase() throws SQLException {
+        // Crear tablas
+        DatabaseUtil.executeUpdate(CREATE_TABLE_USUARIOS, null);
+        DatabaseUtil.executeUpdate(CREATE_TABLE_PERIODOS, null);
+        DatabaseUtil.executeUpdate(CREATE_TABLE_MULTAS, null);
+        DatabaseUtil.executeUpdate(CREATE_TABLE_PAGOS, null);
+        
+        // Crear índices
+        DatabaseUtil.executeUpdate(CREATE_INDEX_MULTAS, null);
+        DatabaseUtil.executeUpdate(CREATE_INDEX_PAGOS, null);
+    }
+} 
