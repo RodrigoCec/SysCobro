@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.mycompany.controlls.UsuariosViewController" 
+            style="-fx-font-size: 14px;">
+    <top>
+        <VBox spacing="10">
+            <ToolBar style="-fx-font-size: 14px;">
+                <Button text="Agregar Usuario" onAction="#onAgregarUsuario" style="-fx-font-size: 14px;" />
+            </ToolBar>
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10;">
+                <Label text="Buscar:" />
+                <TextField fx:id="busquedaTextField" prefWidth="300.0" promptText="Buscar por nombre, identificador, sector..." />
+                <Label text="Estado:" />
+                <ComboBox fx:id="filtroEstadoComboBox" prefWidth="150.0" />
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="10" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="10" right="30" bottom="20" left="30"/>
+            </padding>
+            <TableView fx:id="usuariosTable" editable="true" style="-fx-font-size: 14px;" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="identificadorColumn" text="Identificador" style="-fx-font-size: 14px;" />
+                    <TableColumn fx:id="nombreColumn" text="Nombre" style="-fx-font-size: 14px;" />
+                    <TableColumn fx:id="apellidoPaternoColumn" text="Apellido Paterno" style="-fx-font-size: 14px;" />
+                    <TableColumn fx:id="apellidoMaternoColumn" text="Apellido Materno" style="-fx-font-size: 14px;" />
+                    <TableColumn fx:id="sectorColumn" text="Sector" style="-fx-font-size: 14px;" />
+                    <TableColumn fx:id="estadoColumn" text="Estado" style="-fx-font-size: 14px;" />
+                    <TableColumn fx:id="accionesColumn" text="Acciones" style="-fx-font-size: 14px;" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

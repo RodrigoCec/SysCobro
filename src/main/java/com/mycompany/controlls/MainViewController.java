@@ -1,168 +1,112 @@
 package com.mycompany.controlls;
 
-import com.mycompany.database.DatabaseConnection;
-import com.mycompany.models.Usuario;
-import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ResourceBundle;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import com.mycompany.controllers.NavigationController;
+import com.mycompany.controllers.UsuarioTableController;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.control.cell.TextFieldTableCell;
-import javafx.stage.Stage;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
-import java.io.IOException;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
+import javafx.event.ActionEvent;
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class MainViewController implements Initializable {
+
+    // Referencias FXML para la tabla y controles
+    @FXML private TableView usuariosTable;
+    @FXML private TableColumn identificadorColumn;
+    @FXML private TableColumn nombreColumn;
+    @FXML private TableColumn apellidoPaternoColumn;
+    @FXML private TableColumn apellidoMaternoColumn;
+    @FXML private TableColumn sectorColumn;
+    @FXML private TableColumn totalColumn;
     
-    @FXML
-    private TableView<Usuario> usuariosTable;
+    @FXML private TextField busquedaTextField;
+    @FXML private ComboBox<String> filtroEstadoPagoComboBox;
     
-    @FXML
-    private TableColumn<Usuario, String> nombreColumn;
+    // Columnas de pagos mensuales
+    @FXML private TableColumn enero2025Column;
+    @FXML private TableColumn febrero2025Column;
+    @FXML private TableColumn marzo2025Column;
+    @FXML private TableColumn abril2025Column;
+    @FXML private TableColumn mayo2025Column;
+    @FXML private TableColumn junio2025Column;
+    @FXML private TableColumn julio2025Column;
+    @FXML private TableColumn agosto2025Column;
+    @FXML private TableColumn septiembre2025Column;
+    @FXML private TableColumn octubre2025Column;
+    @FXML private TableColumn noviembre2025Column;
+    @FXML private TableColumn diciembre2025Column;
     
-    @FXML
-    private TableColumn<Usuario, String> apellidoPaternoColumn;
-    
-    @FXML
-    private TableColumn<Usuario, String> apellidoMaternoColumn;
-    
-    @FXML
-    private TableColumn<Usuario, String> domicilioColumn;
-    
-    @FXML
-    private TableColumn<Usuario, String> sectorColumn;
-    
-    private ObservableList<Usuario> usuarios = FXCollections.observableArrayList();
+    // Controlador de la tabla de usuarios
+    private UsuarioTableController usuarioTableController;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // Configurar las columnas
-        nombreColumn.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        apellidoPaternoColumn.setCellValueFactory(new PropertyValueFactory<>("apellidoPaterno"));
-        apellidoMaternoColumn.setCellValueFactory(new PropertyValueFactory<>("apellidoMaterno"));
-        domicilioColumn.setCellValueFactory(new PropertyValueFactory<>("domicilio"));
-        sectorColumn.setCellValueFactory(new PropertyValueFactory<>("sector"));
+        // Inicializar el controlador de la tabla
+        usuarioTableController = new UsuarioTableController();
         
-        // Hacer las columnas editables
-        usuariosTable.setEditable(true);
-        nombreColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-        apellidoPaternoColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-        apellidoMaternoColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-        domicilioColumn.setCellFactory(TextFieldTableCell.forTableColumn());
-        sectorColumn.setCellFactory(TextFieldTableCell.forTableColumn());
+        // Configurar las referencias FXML en el controlador
+        configurarReferenciasFXML();
         
-        // Eventos de edición
-        nombreColumn.setOnEditCommit(event -> {
-            Usuario usuario = event.getRowValue();
-            usuario.setNombre(event.getNewValue());
-            actualizarUsuario(usuario);
-        });
-        
-        apellidoPaternoColumn.setOnEditCommit(event -> {
-            Usuario usuario = event.getRowValue();
-            usuario.setApellidoPaterno(event.getNewValue());
-            actualizarUsuario(usuario);
-        });
-        
-        apellidoMaternoColumn.setOnEditCommit(event -> {
-            Usuario usuario = event.getRowValue();
-            usuario.setApellidoMaterno(event.getNewValue());
-            actualizarUsuario(usuario);
-        });
-        
-        domicilioColumn.setOnEditCommit(event -> {
-            Usuario usuario = event.getRowValue();
-            usuario.setDomicilio(event.getNewValue());
-            actualizarUsuario(usuario);
-        });
-        
-        sectorColumn.setOnEditCommit(event -> {
-            Usuario usuario = event.getRowValue();
-            usuario.setSector(event.getNewValue());
-            actualizarUsuario(usuario);
-        });
-        
-        // Vincular la tabla con los datos
-        usuariosTable.setItems(usuarios);
-        
-        // Cargar datos
-        cargarUsuarios();
+        // Inicializar el controlador de la tabla
+        usuarioTableController.initialize();
     }
     
-    private void cargarUsuarios() {
-        String query = "SELECT nombre, apellidoPaterno, apellidoMaterno, domicilio, sector FROM usuarios";
-        try (Connection conn = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query);
-             ResultSet rs = stmt.executeQuery()) {
-            
-            usuarios.clear();
-            while (rs.next()) {
-                usuarios.add(new Usuario(
-                    rs.getString("nombre"),
-                    rs.getString("apellidoPaterno"),
-                    rs.getString("apellidoMaterno"),
-                    rs.getString("domicilio"),
-                    rs.getString("sector")
-                ));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            // Aquí podrías mostrar un diálogo de error
-        }
-    }
-    
-    private void actualizarUsuario(Usuario usuario) {
-        String query = """
-            UPDATE usuarios 
-            SET nombre = ?, 
-                apellidoPaterno = ?, 
-                apellidoMaterno = ?, 
-                domicilio = ?, 
-                sector = ? 
-            WHERE nombre = ? AND apellidoPaterno = ? AND apellidoMaterno = ?
-        """;
+    private void configurarReferenciasFXML() {
+        // Asignar las referencias FXML al controlador de la tabla
+        usuarioTableController.usuariosTable = usuariosTable;
+        usuarioTableController.identificadorColumn = identificadorColumn;
+        usuarioTableController.nombreColumn = nombreColumn;
+        usuarioTableController.apellidoPaternoColumn = apellidoPaternoColumn;
+        usuarioTableController.apellidoMaternoColumn = apellidoMaternoColumn;
+        usuarioTableController.sectorColumn = sectorColumn;
+        usuarioTableController.totalColumn = totalColumn;
         
-        try (Connection conn = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-            
-            stmt.setString(1, usuario.getNombre());
-            stmt.setString(2, usuario.getApellidoPaterno());
-            stmt.setString(3, usuario.getApellidoMaterno());
-            stmt.setString(4, usuario.getDomicilio());
-            stmt.setString(5, usuario.getSector());
-            // Condiciones WHERE usando los valores originales
-            stmt.setString(6, usuario.getNombre());
-            stmt.setString(7, usuario.getApellidoPaterno());
-            stmt.setString(8, usuario.getApellidoMaterno());
-            
-            stmt.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            // Aquí podrías mostrar un diálogo de error
-        }
+        usuarioTableController.busquedaTextField = busquedaTextField;
+        usuarioTableController.filtroEstadoPagoComboBox = filtroEstadoPagoComboBox;
+        
+        // Columnas de pagos
+        usuarioTableController.enero2025Column = enero2025Column;
+        usuarioTableController.febrero2025Column = febrero2025Column;
+        usuarioTableController.marzo2025Column = marzo2025Column;
+        usuarioTableController.abril2025Column = abril2025Column;
+        usuarioTableController.mayo2025Column = mayo2025Column;
+        usuarioTableController.junio2025Column = junio2025Column;
+        usuarioTableController.julio2025Column = julio2025Column;
+        usuarioTableController.agosto2025Column = agosto2025Column;
+        usuarioTableController.septiembre2025Column = septiembre2025Column;
+        usuarioTableController.octubre2025Column = octubre2025Column;
+        usuarioTableController.noviembre2025Column = noviembre2025Column;
+        usuarioTableController.diciembre2025Column = diciembre2025Column;
+    }
+
+    @FXML
+    private void openViewUser(ActionEvent event) {
+        NavigationController.abrirVentanaUsuarios();
+    }
+
+    @FXML
+    private void viewMultas(ActionEvent event) {
+        // TODO: Implementar vista de multas
+    }
+
+    @FXML
+    private void viewTotales(ActionEvent event) {
+        NavigationController.abrirVentanaTotales();
     }
     
     @FXML
-    private void abrirSuma() {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/sumaView.fxml"));
-            Parent root = fxmlLoader.load();
-            Stage stage = new Stage();
-            stage.setTitle("Calculadora de Sumas");
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
+    private void abrirSuma(ActionEvent event) {
+        NavigationController.abrirVentanaSuma();
+    }
+
+    @FXML
+    private void refrescarDatos(ActionEvent event) {
+        if (usuarioTableController != null) {
+            usuarioTableController.refrescarDatos();
         }
     }
 }

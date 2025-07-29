@@ -1,32 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.controlls.MainViewController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-font-size: 14px;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.controlls.MainViewController">
    <children>
       <HBox fillHeight="false" prefWidth="200.0">
          <children>
             <MenuBar HBox.hgrow="ALWAYS">
               <menus>
-                <Menu mnemonicParsing="false" text="File">
+                <Menu mnemonicParsing="false" text="Usuarios">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Close" />
+                    <MenuItem mnemonicParsing="false" onAction="#openViewUser" text="Ver Usuarios" />
                   </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Edit">
+                <Menu mnemonicParsing="false" text="Reportes">
                   <items>
-                    <MenuItem mnemonicParsing="false" text="Delete" />
+                    <MenuItem mnemonicParsing="false" onAction="#viewMultas" text="Multas" />
+                    <MenuItem mnemonicParsing="false" onAction="#viewTotales" text="Totales" />
                   </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Help">
+                <Menu mnemonicParsing="false">
                   <items>
                     <MenuItem mnemonicParsing="false" text="About" />
                   </items>
@@ -47,14 +52,45 @@
          <VBox.margin>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </VBox.margin>
+         <top>
+            <VBox spacing="10.0">
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Button onAction="#refrescarDatos" text="Refrescar" />
+                        <Label text="Buscar:" />
+                        <TextField fx:id="busquedaTextField" prefWidth="300.0" promptText="Buscar por nombre, identificador, sector..." />
+                        <Label text="Estado de pago:" />
+                        <ComboBox fx:id="filtroEstadoPagoComboBox" prefWidth="150.0" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </top>
          <center>
             <TableView fx:id="usuariosTable" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
               <columns>
-                <TableColumn fx:id="nombreColumn" prefWidth="200.0" text="Nombre" />
-                <TableColumn fx:id="apellidoPaternoColumn" prefWidth="200.0" text="Apellido Paterno" />
-                <TableColumn fx:id="apellidoMaternoColumn" prefWidth="200.0" text="Apellido Materno" />
-                <TableColumn fx:id="domicilioColumn" prefWidth="300.0" text="Domicilio" />
-                <TableColumn fx:id="sectorColumn" prefWidth="150.0" text="Sector" />
+                <TableColumn fx:id="identificadorColumn" prefWidth="39.333335876464844" style="-fx-alignment: CENTER;" text="#" />
+                <TableColumn fx:id="nombreColumn" prefWidth="174.66666412353516" style="-fx-alignment: CENTER;" text="Nombre" />
+                <TableColumn fx:id="apellidoPaternoColumn" prefWidth="150.0" style="-fx-alignment: CENTER;" text="Apellido Paterno" />
+                <TableColumn fx:id="apellidoMaternoColumn" prefWidth="150.0" style="-fx-alignment: CENTER;" text="Apellido Materno" />
+                <TableColumn fx:id="sectorColumn" prefWidth="129.66668701171875" style="-fx-alignment: CENTER;" text="Sector" />
+                <TableColumn fx:id="enero2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Enero" />
+                <TableColumn fx:id="febrero2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Febrero" />
+                <TableColumn fx:id="marzo2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Marzo" />
+                <TableColumn fx:id="abril2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Abril" />
+                <TableColumn fx:id="mayo2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Mayo" />
+                <TableColumn fx:id="junio2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Junio" />
+                <TableColumn fx:id="julio2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Julio" />
+                <TableColumn fx:id="agosto2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Agosto" />
+                <TableColumn fx:id="septiembre2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Septiembre" />
+                <TableColumn fx:id="octubre2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Octubre" />
+                <TableColumn fx:id="noviembre2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Noviembre" />
+                <TableColumn fx:id="diciembre2025Column" prefWidth="85.0" style="-fx-alignment: CENTER;" text="Diciembre" />
+                <TableColumn fx:id="totalColumn" prefWidth="100.0" style="-fx-alignment: CENTER; -fx-font-weight: bold;" text="Total" />
               </columns>
               <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
