@@ -282,7 +282,7 @@ public class UsuariosViewController implements Initializable {
 
     public void cargarUsuarios() {
         usuarios.clear();
-        String sql = "SELECT usuario_id, identificador, nombre, apellidoPaterno, apellidoMaterno, sector, estado FROM usuarios";
+        String sql = "SELECT usuario_id, nombre, apellidoPaterno, apellidoMaterno, sector, estado, identificador FROM usuarios";
         
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);

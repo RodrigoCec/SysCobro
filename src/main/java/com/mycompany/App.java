@@ -27,13 +27,8 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("mainView"), 640, 480);
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
-        stage.setX(40); //esto se debe atuomatizar ya que debe depender de la resolucion y no de valores fijos xd
-        stage.setY(40);
-        stage.setWidth(widht);
-        stage.setHeight(heigth);
-        
-        
     }
 
     static void setRoot(String fxml) throws IOException {

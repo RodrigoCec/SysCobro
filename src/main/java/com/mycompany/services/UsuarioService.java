@@ -9,7 +9,7 @@ import java.util.List;
 public class UsuarioService {
     public List<Usuario> cargarUsuariosActivos() {
         List<Usuario> usuarios = new ArrayList<>();
-        String query = "SELECT usuario_id, identificador, nombre, apellidoPaterno, apellidoMaterno, sector FROM usuarios WHERE estado = 1";
+        String query = "SELECT usuario_id, nombre, apellidoPaterno, apellidoMaterno, sector, identificador FROM usuarios WHERE estado = 1";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
@@ -31,7 +31,7 @@ public class UsuarioService {
     }
     public List<Usuario> cargarTodosUsuarios() {
         List<Usuario> usuarios = new ArrayList<>();
-        String query = "SELECT usuario_id, identificador, nombre, apellidoPaterno, apellidoMaterno, sector, estado FROM usuarios";
+        String query = "SELECT usuario_id, nombre, apellidoPaterno, apellidoMaterno, sector, estado, identificador FROM usuarios";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {

@@ -1,0 +1,58 @@
+-- Tabla de usuarios
+CREATE TABLE usuarios (
+    usuario_id INT AUTO_INCREMENT PRIMARY KEY,
+    identificador VARCHAR(50) UNIQUE NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    apellidoPaterno VARCHAR(100) NOT NULL,
+    apellidoMaterno VARCHAR(100) NOT NULL,
+    sector VARCHAR(100) NOT NULL,
+    estado TINYINT(1) DEFAULT 1
+);
+
+-- Tabla de períodos (meses)
+CREATE TABLE periodos (
+    periodo_id INT PRIMARY KEY,
+    mes INT NOT NULL,
+    anio INT NOT NULL,
+    descripcion VARCHAR(50) NOT NULL
+);
+
+-- Tabla de pagos
+CREATE TABLE pagos (
+    pago_id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    periodo_id INT NOT NULL,
+    monto DECIMAL(10,2) DEFAULT 0,
+    fecha_pago TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id),
+    FOREIGN KEY (periodo_id) REFERENCES periodos(periodo_id),
+    UNIQUE KEY unique_usuario_periodo (usuario_id, periodo_id)
+);
+
+-- Tabla de registro de transacciones de pago
+CREATE TABLE transacciones_pago (
+    transaccion_id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    fecha_transaccion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    monto_total DECIMAL(10,2) NOT NULL,
+    monto_recibido DECIMAL(10,2) NOT NULL,
+    cambio DECIMAL(10,2) NOT NULL,
+    meses_pagados TEXT NOT NULL, -- Lista de meses pagados separados por coma
+    observaciones TEXT,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)
+);
+
+-- Insertar períodos del año 2025
+INSERT INTO periodos (periodo_id, mes, anio, descripcion) VALUES
+(1, 1, 2025, 'Enero 2025'),
+(2, 2, 2025, 'Febrero 2025'),
+(3, 3, 2025, 'Marzo 2025'),
+(4, 4, 2025, 'Abril 2025'),
+(5, 5, 2025, 'Mayo 2025'),
+(6, 6, 2025, 'Junio 2025'),
+(7, 7, 2025, 'Julio 2025'),
+(8, 8, 2025, 'Agosto 2025'),
+(9, 9, 2025, 'Septiembre 2025'),
+(10, 10, 2025, 'Octubre 2025'),
+(11, 11, 2025, 'Noviembre 2025'),
+(12, 12, 2025, 'Diciembre 2025'); 

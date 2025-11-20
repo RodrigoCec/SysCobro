@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1200.0" stylesheets="@../styles/puntoVenta.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.controlls.RegistrosPagosController">
+    
+    <VBox alignment="TOP_CENTER" layoutX="-6.0" prefHeight="800.0" prefWidth="1200.0" spacing="15.0" styleClass="main-container" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="-6.0" AnchorPane.rightAnchor="6.0" AnchorPane.topAnchor="0.0">
+        
+        <!-- Título -->
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" styleClass="title-card" text="Registros de Pagos - Sistema de Cobro" />
+        
+        <!-- Filtros -->
+        <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="section-card">
+            <Label style="-fx-font-weight: bold;" text="Filtros de Búsqueda (Independientes):">
+                <font>
+                    <Font size="16.0" />
+                </font>
+            </Label>
+            <Label style="-fx-font-style: italic; -fx-text-fill: #666;" text="Puedes usar uno, varios o ningún filtro">
+                <font>
+                    <Font size="12.0" />
+                </font>
+            </Label>
+            
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <VBox spacing="5.0">
+                    <Label text="Buscar por Usuario:">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                    <TextField fx:id="buscarUsuarioField" prefWidth="200" promptText="Identificador exacto o nombre del usuario" styleClass="textfield-card">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </TextField>
+                </VBox>
+                
+                <VBox spacing="5.0">
+                    <Label text="Fecha Desde:">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                    <DatePicker fx:id="fechaDesdePicker" prefWidth="150" styleClass="textfield-card">
+                    </DatePicker>
+                </VBox>
+                
+                <VBox spacing="5.0">
+                    <Label text="Fecha Hasta:">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                    <DatePicker fx:id="fechaHastaPicker" prefWidth="150" styleClass="textfield-card">
+                    </DatePicker>
+                </VBox>
+                
+
+            </HBox>
+            
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <Button fx:id="buscarButton" onAction="#buscarRegistros" styleClass="button-card" text="Buscar Registros">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Button>
+                <Button fx:id="mostrarTodosButton" onAction="#mostrarTodosRegistros" styleClass="button-card" text="Mostrar Todos">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Button>
+                <Button fx:id="limpiarButton" onAction="#limpiarFiltros" styleClass="button-card" text="Limpiar Filtros">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Button>
+                <Button fx:id="exportarButton" onAction="#exportarRegistros" styleClass="button-card" text="Exportar a CSV">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Button>
+            </HBox>
+            
+            <VBox.margin>
+                <Insets />
+            </VBox.margin>
+            <padding>
+                <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+            </padding>
+        </VBox>
+        
+        <!-- Estadísticas -->
+        <VBox alignment="CENTER_LEFT" spacing="5.0" styleClass="section-card">
+            <Label style="-fx-font-weight: bold;" text="Estadísticas:">
+                <font>
+                    <Font size="16.0" />
+                </font>
+            </Label>
+            <HBox spacing="30.0">
+                <VBox spacing="5.0">
+                    <Label fx:id="totalRegistrosLabel" text="Total de Registros: 0">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+                <VBox spacing="5.0">
+                    <Label fx:id="totalMontoLabel" text="Monto Total: $0.00">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+                <VBox spacing="5.0">
+                    <Label fx:id="promedioLabel" text="Promedio por Pago: $0.00">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+                <VBox spacing="5.0">
+                    <Label fx:id="usuariosUnicosLabel" text="Usuarios Únicos: 0">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+            </HBox>
+            <VBox.margin>
+                <Insets />
+            </VBox.margin>
+            <padding>
+                <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+            </padding>
+        </VBox>
+        
+        <!-- Tabla de registros -->
+        <VBox alignment="CENTER" spacing="5" styleClass="section-card">
+            <Label style="-fx-font-weight: bold;" text="Registros de Pagos:">
+                <font>
+                    <Font size="16.0" />
+                </font>
+            </Label>
+            <TableView fx:id="registrosTable" prefHeight="400" styleClass="tableview-card">
+                <columns>
+                    <TableColumn fx:id="fechaColumn" prefWidth="120.0" text="Fecha" />
+                    <TableColumn fx:id="horaColumn" prefWidth="100.0" text="Hora" />
+                    <TableColumn fx:id="identificadorColumn" prefWidth="120.0" text="Identificador" />
+                    <TableColumn fx:id="nombreColumn" prefWidth="150.0" text="Nombre" />
+                    <TableColumn fx:id="sectorColumn" prefWidth="100.0" text="Sector" />
+                    <TableColumn fx:id="mesesPagadosColumn" prefWidth="150.0" text="Meses Pagados" />
+                    <TableColumn fx:id="montoPagadoColumn" prefWidth="120.0" text="Monto Pagado" />
+                    <TableColumn fx:id="montoRecibidoColumn" prefWidth="120.0" text="Monto Recibido" />
+                    <TableColumn fx:id="cambioColumn" prefWidth="100.0" text="Cambio" />
+                    <TableColumn fx:id="observacionesColumn" prefWidth="200.0" text="Observaciones" />
+                </columns>
+            </TableView>
+            <VBox.margin>
+                <Insets />
+            </VBox.margin>
+            <padding>
+                <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+            </padding>
+        </VBox>
+        
+    </VBox>
+    
+</AnchorPane>

@@ -9,6 +9,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -90,9 +94,19 @@ public class MainViewController implements Initializable {
 
     @FXML
     private void viewMultas(ActionEvent event) {
-        // TODO: Implementar vista de multas
+        NavigationController.abrirVentanaMultas();
     }
-
+    
+    @FXML
+    private void abrirPuntoVenta(ActionEvent event) {
+        NavigationController.abrirVentanaPuntoVenta();
+    }
+    
+    @FXML
+    private void abrirRegistrosPagos(ActionEvent event) {
+        NavigationController.abrirVentanaRegistrosPagos();
+    }
+    
     @FXML
     private void viewTotales(ActionEvent event) {
         NavigationController.abrirVentanaTotales();
@@ -102,7 +116,7 @@ public class MainViewController implements Initializable {
     private void abrirSuma(ActionEvent event) {
         NavigationController.abrirVentanaSuma();
     }
-
+    
     @FXML
     private void refrescarDatos(ActionEvent event) {
         if (usuarioTableController != null) {

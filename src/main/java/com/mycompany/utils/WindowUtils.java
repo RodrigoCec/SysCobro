@@ -16,6 +16,8 @@ public class WindowUtils {
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
+            System.err.println("Error al abrir ventana: " + fxml);
+            e.printStackTrace();
         }
     }
 } 

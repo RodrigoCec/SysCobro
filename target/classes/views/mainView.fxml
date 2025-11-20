@@ -29,6 +29,8 @@
                   <items>
                     <MenuItem mnemonicParsing="false" onAction="#viewMultas" text="Multas" />
                     <MenuItem mnemonicParsing="false" onAction="#viewTotales" text="Totales" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirPuntoVenta" text="Punto de Venta" />
+                    <MenuItem mnemonicParsing="false" onAction="#abrirRegistrosPagos" text="Registros de Pagos" />
                   </items>
                 </Menu>
                 <Menu mnemonicParsing="false">

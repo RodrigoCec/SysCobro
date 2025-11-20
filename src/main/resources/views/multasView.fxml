@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.controlls.MultasViewController">
+   <Label text="Sistema de Multas"/>
+   <Label fx:id="totalMultasLabel" text="Total Multas: $0"/>
+   <Label fx:id="usuariosConMultasLabel" text="Usuarios con Multas: 0"/>
+   <Label fx:id="promedioMultaLabel" text="Promedio por Usuario: $0"/>
+   
+   <HBox>
+      <Label text="Buscar:"/>
+      <TextField fx:id="busquedaTextField" promptText="Buscar..." prefWidth="300"/>
+      <Button fx:id="refrescarButton" text="Refrescar" onAction="#refrescarMultas"/>
+   </HBox>
+   
+   <Label text="Usuarios con Multas (3+ meses sin pagar)"/>
+   
+   <TableView fx:id="multasTable" prefHeight="400">
+      <columns>
+         <TableColumn fx:id="enumeradoColumn" text="N°" prefWidth="50"/>
+         <TableColumn fx:id="identificadorColumn" text="#" prefWidth="80"/>
+         <TableColumn fx:id="nombreColumn" text="Nombre" prefWidth="150"/>
+         <TableColumn fx:id="apellidoPaternoColumn" text="Apellido Paterno" prefWidth="150"/>
+         <TableColumn fx:id="apellidoMaternoColumn" text="Apellido Materno" prefWidth="150"/>
+         <TableColumn fx:id="sectorColumn" text="Sector" prefWidth="120"/>
+         <TableColumn fx:id="mesesSinPagarColumn" text="Meses Sin Pagar" prefWidth="120"/>
+         <TableColumn fx:id="mesesAtrasadosColumn" text="Meses Atrasados" prefWidth="200"/>
+         <TableColumn fx:id="montoMultaColumn" text="Multa" prefWidth="100"/>
+      </columns>
+   </TableView>
+   
+   <Label text="Nota: Las multas se calculan automáticamente para usuarios con 3 o más meses sin pagar ($700 por cada período de 3 meses)"/>
+</VBox>

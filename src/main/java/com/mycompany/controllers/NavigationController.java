@@ -16,4 +16,19 @@ public class NavigationController {
         windowResolution windowConfig = new windowResolution();
         WindowUtils.abrirVentana("/views/sumaView.fxml", "Calculadora de Suma", windowConfig.setWindowWidth(), windowConfig.setWindowHeigth());
     }
+    
+    public static void abrirVentanaMultas() {
+        windowResolution windowConfig = new windowResolution();
+        WindowUtils.abrirVentana("/views/multasView.fxml", "Sistema de Multas", windowConfig.setWindowWidth(), windowConfig.setWindowHeigth());
+    }
+    
+    public static void abrirVentanaPuntoVenta() {
+        windowResolution windowConfig = new windowResolution();
+        WindowUtils.abrirVentana("/views/puntoVentaView.fxml", "Punto de Venta - Sistema de Cobro", windowConfig.setWindowWidth(), windowConfig.setWindowHeigth());
+    }
+    
+    public static void abrirVentanaRegistrosPagos() {
+        windowResolution windowConfig = new windowResolution();
+        WindowUtils.abrirVentana("/views/registrosPagosView.fxml", "Registros de Pagos - Sistema de Cobro", windowConfig.setWindowWidth(), windowConfig.setWindowHeigth());
+    }
 } 
